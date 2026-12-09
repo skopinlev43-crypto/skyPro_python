@@ -65,9 +65,6 @@ def test_saucedemo_checkout(driver):
     with allure.step("Прочитать итоговую стоимость (Total)"):
         total_text = checkout_page.get_total_text()
 
-    with allure.step("Закрыть браузер"):
-        driver.quit()
-
     with allure.step("Проверить, что итоговая сумма равна $58.29"):
         assert "Total: $58.29" in total_text, (
             f"Ожидалось $58.29, но получили: {total_text}"
